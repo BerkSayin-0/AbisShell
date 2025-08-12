@@ -1,0 +1,12 @@
+﻿@model Dapsis.Domain.Entities.Student
+
+<h2>Öğrenci Sil</h2>
+
+<h4>@Model.Name @Model.SurName</h4>
+<p>Bu öğrenciyi silmek istediğinize emin misiniz?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

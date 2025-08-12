@@ -1,0 +1,42 @@
+﻿@model List<Dapsis.Domain.Entities.Student>
+
+@{
+    ViewData["Title"] = "Öğrenci Listesi";
+}
+
+<h2>Öğrenci Listesi</h2>
+
+<a class="btn btn-success mb-3" asp-action="Create">Yeni Öğrenci Ekle</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>Dersler (Hocalar)</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Name</td>
+                <td>@student.SurName</td>
+                <td>
+                    @foreach (var sc in student.StudentCourses)
+                    {
+                        <div>
+                            <strong>@sc.Course?.Title</strong> - <span>@sc.Teacher?.FullName</span>
+                        </div>
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@student.Id">Düzenle</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@student.Id">Sil</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
