@@ -1,0 +1,72 @@
+﻿@model Abis.Shell.Web.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<h2>Giriş Yap</h2>
+
+<form asp-action="Login" method="post" autocomplete="off">
+    @Html.AntiForgeryToken()
+
+    <!-- Yalnızca model-level hatalar (örn. "E-posta veya şifre hatalı") -->
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 px-3 mb-3"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="form-label">E-posta</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Password" class="form-label">Şifre</label>
+
+        <div class="input-group">
+            <!-- Varsayılan: gizli -->
+            <input asp-for="Password" id="Password" type="password" class="form-control" />
+            <button type="button" class="btn btn-outline-secondary" id="togglePassword" aria-label="Şifreyi göster/gizle">
+                <!-- göz ikonu -->
+                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8" />
+                    <path d="M8 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5" />
+                </svg>
+            </button>
+        </div>
+
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Giriş Yap</button>
+    <a asp-controller="Account" asp-action="ForgotPassword" class="btn btn-link">Şifremi Unuttum?</a>
+</form>
+
+<hr />
+
+<!--
+    ✅ Kayıt Ol Butonu
+
+<div class="mt-3">
+    <p>Hesabınız yok mu?</p>
+    <a asp-controller="Account" asp-action="Register" class="btn btn-secondary">Kayıt Ol</a>
+</div>
+-->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const pwd = document.getElementById('Password');
+            const btn = document.getElementById('togglePassword');
+            const icon = document.getElementById('eyeIcon');
+
+            btn.addEventListener('click', function () {
+                const isVisible = pwd.getAttribute('type') === 'text';
+                pwd.setAttribute('type', isVisible ? 'password' : 'text');
+
+                // ikon değişimi: görünür ise üstü çizili göz
+                icon.innerHTML = isVisible
+                    ? '<path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8"/><path d="M8 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5"/>'
+                    : '<path d="M13.359 11.238C11.96 12.39 10.124 13.5 8 13.5 3 13.5 0 8 0 8c.455-.836 1.232-1.996 2.375-3.09l-.97-.97.708-.708 12 12-.708.708-1.046-1.046zM5.354 3.854C6.2 3.55 7.076 3.5 8 3.5 13 3.5 16 8 16 8c-.32.588-.83 1.377-1.55 2.2L11.8 7.55A3.5 3.5 0 0 0 5.35 3.85l.004.004zM10.45 9.2 6.8 5.55A2.5 2.5 0 0 0 10.45 9.2z"/>';
+            });
+        })();
+    </script>
+}

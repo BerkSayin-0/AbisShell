@@ -1,0 +1,27 @@
+﻿@model Abis.Shell.Web.Models.TenantDetailsViewModel
+
+@{
+    ViewData["Title"] = "Tenant Details";
+}
+
+<h2>Tenant Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>University</th><td>@Model.UniversityName</td></tr>
+    <tr><th>Web Address</th><td>@Model.WebAddress</td></tr>
+    <tr><th>Enabled</th><td>@Model.IsEnabled</td></tr>
+    <tr><th>Suspended</th><td>@Model.IsSuspended</td></tr>
+    <tr><th>Setup In Progress</th><td>@Model.IsSetupInProgress</td></tr>
+    <tr><th>IP Address</th><td>@Model.IpAddress</td></tr>
+    <tr><th>IP Address 2</th><td>@Model.IpAddress2</td></tr>
+    <tr><th>Root Service</th><td>@Model.RootService</td></tr>
+    <tr><th>Bapsis Address</th><td>@Model.BapsisAddress</td></tr>
+    <tr><th>Reviewer SSO Enabled</th><td>@Model.IsReviewerSSOEnabled</td></tr>
+    <tr><th>Reviewer SSO Address</th><td>@Model.ReviewerSSOAddress</td></tr>
+    <tr><th>Has New Avesis</th><td>@Model.HasNewAvesis</td></tr>
+    <tr><th>Abisis Address</th><td>@Model.AbisisAddress</td></tr>
+    <tr><th>Has New Bapsis</th><td>@Model.HasNewBapsis</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

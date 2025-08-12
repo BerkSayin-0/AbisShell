@@ -1,0 +1,34 @@
+﻿@model List<Abis.Shell.Domain.Entities.University>
+
+@{
+    ViewData["Title"] = "Universities";
+}
+
+<h2>Universities</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add University</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Secondary Name</th>
+            <th>Web Address</th>
+            <th>Actions</th> <!-- EKLENDİ -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var uni in Model)
+        {
+            <tr>
+                <td>@uni.Name</td>
+                <td>@uni.NameSecondary</td>
+                <td>@uni.WebAddress</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@uni.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@uni.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

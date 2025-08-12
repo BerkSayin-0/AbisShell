@@ -1,0 +1,59 @@
+﻿:root {
+    --primary: #5BC0C5; /* turkuaz */
+    --accent: #5B4CC9; /* mor */
+    --bg: #F5F7FA;
+    --border: #E5E7EB;
+    --text: #374151;
+}
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+
+.navbar-brand img {
+    height: 30px;
+}
+/* 28–32px arası uygun */
+
+/* Buton/link */
+.btn-primary, .page-link.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+    .btn-primary:hover {
+        filter: brightness(.95);
+    }
+
+a {
+    color: var(--accent);
+}
+
+/* Kart ve tablolar */
+.card {
+    border-color: var(--border);
+    border-radius: .6rem;
+}
+
+.table {
+    background: #fff;
+}
+
+    .table th {
+        white-space: nowrap;
+    }
+
+/* Durum rozetleri örnek */
+.badge-status-active {
+    background: #16a34a;
+}
+
+.badge-status-passive {
+    background: #6b7280;
+}
