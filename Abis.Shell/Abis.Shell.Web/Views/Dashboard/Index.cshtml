@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Hoş Geldiniz</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>Başarıyla giriş yaptınız. Burası <strong>yönetim panelinizdir</strong>.</p>
+}
+else
+{
+    <p>Başarıyla giriş yaptınız. <strong>Kullanıcı paneline</strong> yönlendirildiniz.</p>
+}

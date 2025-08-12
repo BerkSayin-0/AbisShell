@@ -1,0 +1,36 @@
+﻿@model Abis.Shell.Web.Models.UniversityJobViewModel
+@using Abis.Shell.Domain.Enums
+
+<div class="card">
+    <div class="card-header">
+        <h4>İş Detayları</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Üniversite</dt>
+            <dd class="col-sm-9">@Model.UniversityName</dd>
+
+            <dt class="col-sm-3">Başlık</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+
+            <dt class="col-sm-3">Durum</dt>
+            <dd class="col-sm-9">@Model.Status</dd>
+
+            <dt class="col-sm-3">Başlangıç Tarihi</dt>
+            <dd class="col-sm-9">@Model.StartDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3">Bitiş Tarihi</dt>
+            <dd class="col-sm-9">
+                @(Model.EndDate.HasValue? Model.EndDate.Value.ToString("yyyy-MM-dd") : "-")
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Index" asp-route-universityId="@Model.UniversityId" class="btn btn-secondary">
+            Geri Dön
+        </a>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@model Abis.Shell.Web.Models.UniversityViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Create University";
+}
+
+<h2>Create University</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NameSecondary"></label>
+        <input asp-for="NameSecondary" class="form-control" />
+        <span asp-validation-for="NameSecondary" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CountryId"></label>
+        <select asp-for="CountryId" class="form-control" asp-items="ViewBag.Countries">
+            <option value="">-- Select Country --</option>
+        </select>
+        <span asp-validation-for="CountryId" class="text-danger"></span>
+    </div>
+
+
+
+    <div class="form-group">
+        <label asp-for="Telephone"></label>
+        <input asp-for="Telephone" class="form-control" />
+        <span asp-validation-for="Telephone" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Fax"></label>
+        <input asp-for="Fax" class="form-control" />
+        <span asp-validation-for="Fax" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="WebAddress"></label>
+        <input asp-for="WebAddress" class="form-control" />
+        <span asp-validation-for="WebAddress" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="WebAddress2"></label>
+        <input asp-for="WebAddress2" class="form-control" />
+        <span asp-validation-for="WebAddress2" class="text-danger"></span>
+    </div>
+
+    <div class="form-group form-check">
+        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+        <span asp-validation-for="IsActive" class="text-danger"></span>
+    </div>
+
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,33 @@
+﻿@model List<Abis.Shell.Domain.Entities.User>
+
+@{
+    ViewData["Title"] = "Kullanıcı Listesi";
+}
+
+<h2>Kullanıcı Listesi</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>E-posta</th>
+            <th>Kullanıcı Tipi</th>
+            <th>Durum</th>
+            <th>Cinsiyet</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Surname</td>
+                <td>@user.Email</td>
+                <td>@user.UserType?.Name</td>
+                <td>@user.UserState?.Name</td>
+                <td>@user.Gender?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

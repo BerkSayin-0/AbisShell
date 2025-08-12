@@ -1,0 +1,53 @@
+﻿@model Abis.Shell.Web.Models.UniversityViewModel
+
+@{
+    ViewData["Title"] = "Edit University";
+}
+
+<h2>Edit University</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NameSecondary"></label>
+        <input asp-for="NameSecondary" class="form-control" />
+        <span asp-validation-for="NameSecondary" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="WebAddress"></label>
+        <input asp-for="WebAddress" class="form-control" />
+        <span asp-validation-for="WebAddress" class="text-danger"></span>
+    </div>
+
+    <!-- CountryId varsa dropdown ekle -->
+    <div class="form-group">
+        <label asp-for="CountryId"></label>
+        <select asp-for="CountryId" class="form-control" asp-items="ViewBag.Countries">
+            <option value="">-- Select Country --</option>
+        </select>
+        <span asp-validation-for="CountryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group form-check">
+        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+        <span asp-validation-for="IsActive" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
