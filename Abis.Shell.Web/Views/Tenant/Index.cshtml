@@ -1,0 +1,67 @@
+﻿@model List<Abis.Shell.Web.Models.TenantListViewModel>
+
+@{
+    ViewData["Title"] = "Tenant List";
+}
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search by name or web address..." />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<h2>Tenant List</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">+ Add Tenant</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>University</th>
+            <th>Web Address</th>
+            <th>Actions</th> 
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var tenant in Model)
+        {
+            <tr>
+                <td>@tenant.Name</td>
+                <td>@tenant.UniversityName</td>
+                <td>@tenant.WebAddress</td>
+
+                <td>
+                    <form asp-action="ToggleEnabled" asp-route-id="@tenant.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm @(tenant.IsEnabled ? "btn-success" : "btn-warning") me-1">
+                            @(tenant.IsEnabled ? "Enabled" : "Enable")
+                        </button>
+                    </form>
+
+                    <form asp-action="ToggleSuspended" asp-route-id="@tenant.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm @(tenant.IsSuspended ? "btn-danger" : "btn-outline-danger") me-1">
+                            @(tenant.IsSuspended ? "Suspended" : "Suspend")
+                        </button>
+                    </form>
+
+                    <form asp-action="ToggleSetup" asp-route-id="@tenant.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm @(tenant.IsSetupInProgress ? "btn-primary" : "btn-outline-primary") me-1">
+                            @(tenant.IsSetupInProgress ? "Setup Active" : "Start Setup")
+                        </button>
+                    </form>
+
+                    <a asp-controller="Tenant" asp-action="Edit" asp-route-id="@tenant.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+
+                    <form asp-action="Delete" method="post" asp-route-id="@tenant.Id" class="d-inline" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                        <button type="submit" class="btn btn-sm btn-danger me-1">Delete</button>
+                    </form>
+
+                    <a asp-controller="Tenant" asp-action="Details" asp-route-id="@tenant.Id" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

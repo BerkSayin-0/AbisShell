@@ -1,0 +1,70 @@
+﻿@model Abis.Shell.Web.Models.CountryViewModel
+
+@{
+    ViewData["Title"] = "Edit Country";
+}
+
+<h2>Edit Country</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="NameTurkish"></label>
+        <input asp-for="NameTurkish" class="form-control" />
+        <span asp-validation-for="NameTurkish" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NameEnglish"></label>
+        <input asp-for="NameEnglish" class="form-control" />
+        <span asp-validation-for="NameEnglish" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IsoCountryCode"></label>
+        <input asp-for="IsoCountryCode" class="form-control" />
+        <span asp-validation-for="IsoCountryCode" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Iso3CountryCode"></label>
+        <input asp-for="Iso3CountryCode" class="form-control" />
+        <span asp-validation-for="Iso3CountryCode" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DialCode"></label>
+        <input asp-for="DialCode" class="form-control" />
+        <span asp-validation-for="DialCode" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Currency"></label>
+        <input asp-for="Currency" class="form-control" />
+        <span asp-validation-for="Currency" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Latitude"></label>
+        <input asp-for="Latitude" class="form-control" />
+        <span asp-validation-for="Latitude" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Longitude"></label>
+        <input asp-for="Longitude" class="form-control" />
+        <span asp-validation-for="Longitude" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
